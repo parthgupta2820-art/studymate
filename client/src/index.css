@@ -1,0 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #243B53;
+  --color-navy-dark: #1B2D40;
+  --color-cream: #F7F4ED;
+  --color-slate-text: #364152;
+  --color-gold: #B89B72;
+  --color-navy-deep: #162536;
+  --color-gold-light: #D2BA96;
+  --font-sans: "Inter", sans-serif;
+  --color-navyHover: #1B2D40;
+  --color-navyDeep: #162536;
+  --color-slateText: #364152;
+  --color-goldLight: #D2BA96;
+  --color-ivory: #FFFFFF;
+}
+
+body {
+  @apply bg-cream text-slate-text font-sans;
+}

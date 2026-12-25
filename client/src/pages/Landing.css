@@ -1,0 +1,125 @@
+html { scroll-behavior: smooth; }
+
+    /* Hero Text & CTA Fade-Up on Load */
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .hero-fade-up {
+      opacity: 0;
+      animation: fadeUpIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--delay, 0ms);
+      will-change: transform, opacity;
+    }
+
+    /* Hero Geometric Artwork: Staggered Fade & Slide In */
+    @keyframes shapeSlideIn {
+      from {
+        opacity: 0;
+        transform: translate3d(var(--slide-x, 20px), var(--slide-y, 16px), 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Hero Geometric Artwork: Gentle Continuous Drift */
+    @keyframes gentleDrift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        transform: translate3d(var(--drift-x, 4px), var(--drift-y, -6px), 0);
+      }
+    }
+
+    .hero-shape-enter {
+      opacity: 0;
+      animation: shapeSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--delay, 0ms);
+      will-change: transform, opacity;
+    }
+
+    .hero-shape-drift {
+      animation: gentleDrift var(--drift-dur, 11s) ease-in-out infinite;
+      animation-delay: var(--drift-delay, 0ms);
+      will-change: transform;
+    }
+
+    /* Scroll Reveal (Triggered via IntersectionObserver) */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+      will-change: transform, opacity;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Subtle Hover Lift for Feature & Preview Cards */
+    .card-lift {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .card-lift:hover {
+      transform: translate3d(0, -4px, 0);
+    }
+
+    /* Preview Progress Bars: ScaleX GPU-Accelerated Fill */
+    .progress-fill {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 120ms);
+      will-change: transform;
+    }
+
+    .preview-animated .progress-fill {
+      transform: scaleX(var(--target-scale, 1));
+    }
+
+    /* Respect User Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-fade-up,
+      .hero-shape-enter,
+      .hero-shape-drift {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .card-lift,
+      .card-lift:hover {
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .progress-fill {
+        transition: none !important;
+        transform: scaleX(var(--target-scale, 1)) !important;
+      }
+    }
+  

@@ -3,6 +3,9 @@ import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import userRoutes from "./routes/user.routes.js";
+import adminRoutes from "./routes/admin.routes.js";
+import courseRoutes from "./routes/course.routes.js";
+
 
 const app = express();
 
@@ -14,7 +17,13 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+
 app.use("/api/users", userRoutes);
+
+app.use("/api/admin", adminRoutes);
+
+app.use("/api/courses", courseRoutes);
+
 app.use(errorHandler); // use at last to handle errors
 
 export default app;

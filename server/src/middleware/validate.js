@@ -30,3 +30,15 @@ export const validateProfile = (req, res, next) => {
 
   next();
 };
+
+export const validateCourse = (req, res, next) => {
+  const isEdit = req.method === "PATCH";
+
+  for (const field of ["title", "description"]) {
+    const value = req.body?.[field];
+    if (isEdit && value === undefined) continue;
+    if (typeof value !== "string" || !value.trim())
+      throw new AppError(400, `${field} is required`);
+  }
+  next();
+};

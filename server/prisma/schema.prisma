@@ -17,7 +17,59 @@ model User {
   email        String   @unique
   passwordHash String   @map("password_hash")
   role         Role     @default(STUDENT)
+  courses Course[]
   createdAt    DateTime @default(now()) @map("created_at")
 
   @@map("users")
+}
+enum CourseStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  CHANGES_REQUESTED
+}
+
+model Course {
+  id          Int           @id @default(autoincrement())
+  title       String
+  description String
+  status      CourseStatus  @default(DRAFT)
+  createdById Int           @map("created_by")
+  createdBy   User          @relation(fields: [createdById], references: [id])
+  chapters    Chapter[]
+  assignments Assignment[]
+  timings     ClassTiming[]
+
+  @@map("courses")
+}
+
+model Chapter {
+  id       Int    @id @default(autoincrement())
+  title    String
+  position Int
+  courseId Int    @map("course_id")
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("chapters")
+}
+
+model Assignment {
+  id       Int      @id @default(autoincrement())
+  title    String
+  deadline DateTime
+  courseId Int      @map("course_id")
+  course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("assignments")
+}
+
+model ClassTiming {
+  id        Int    @id @default(autoincrement())
+  day       Int
+  startTime String @map("start_time")
+  endTime   String @map("end_time")
+  courseId  Int    @map("course_id")
+  course    Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("class_timings")
 }
