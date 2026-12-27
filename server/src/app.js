@@ -5,7 +5,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import userRoutes from "./routes/user.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
 import courseRoutes from "./routes/course.routes.js";
-
+import timetableRoutes from "./routes/timetable.routes.js";
 
 const app = express();
 
@@ -23,6 +23,8 @@ app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
 
 app.use("/api/courses", courseRoutes);
+
+app.use("/api/timetable", timetableRoutes);
 
 app.use(errorHandler); // use at last to handle errors
 

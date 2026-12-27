@@ -53,3 +53,17 @@ test("students do not see draft courses", async () => {
   const one = await request(app).get(`/api/courses/${draft.id}`).set("Authorization", auth);
   expect(one.status).toBe(404);
 });
+
+test("a student can enrol only once", async () => {
+  const { body } = await request(app).post("/api/auth/signup")
+    .send({ name: "S", email: "s@example.com", password: "password123" });
+  const auth = `Bearer ${body.token}`;
+  const course = await prisma.course.findFirst({ where: { status: "PUBLISHED" } });
+  const join = () => request(app).post(`/api/courses/${course.id}/enroll`).set("Authorization", auth);
+
+  expect((await join()).status).toBe(201);
+  expect((await join()).status).toBe(409);
+
+  const list = await request(app).get("/api/courses").set("Authorization", auth);
+  expect(list.body[0].enrolled).toBe(true);
+});

@@ -18,6 +18,7 @@ model User {
   passwordHash String   @map("password_hash")
   role         Role     @default(STUDENT)
   courses Course[]
+  enrollments Enrollment[]
   createdAt    DateTime @default(now()) @map("created_at")
 
   @@map("users")
@@ -39,7 +40,7 @@ model Course {
   chapters    Chapter[]
   assignments Assignment[]
   timings     ClassTiming[]
-
+  enrollments Enrollment[]
   @@map("courses")
 }
 
@@ -72,4 +73,15 @@ model ClassTiming {
   course    Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
   @@map("class_timings")
+}
+
+model Enrollment {
+  userId    Int      @map("user_id")
+  courseId  Int      @map("course_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([userId, courseId])
+  @@map("enrollments")
 }

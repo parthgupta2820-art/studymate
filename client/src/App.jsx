@@ -1,19 +1,15 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider} from "./context/AuthContext";
 import Guard from "./components/Guard";
 import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
 import Landing from "./pages/Landing";
+import CourseList from "./pages/admin/CourseList";
+import CourseEditor from "./pages/admin/CourseEditor";
+import Courses from "./pages/student/Courses";
+import CoursePage from "./pages/student/CoursePage";
+import Timetable from "./pages/student/Timetable";
 
-function Home() {
-  const { user, logout } = useAuth();
-  return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold text-navy">Welcome, {user.name}</h1>
-      <button onClick={logout} className="mt-4 underline">Log out</button>
-    </div>
-  );
-}
 
 export default function App() {
   return (
@@ -22,8 +18,12 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<Guard><Login /></Guard>} />
           <Route path="/signup" element={<Guard><Signup /></Guard>} />
-          <Route path="/dashboard" element={<Guard role="STUDENT"><Home /></Guard>} />
-          <Route path="/admin" element={<Guard role="ADMIN"><Home /></Guard>} />
+          <Route path="/courses" element={<Guard role="STUDENT"><Courses /></Guard>} />
+          <Route path="/courses/:id" element={<Guard role="STUDENT"><CoursePage /></Guard>} />
+          <Route path="/dashboard" element={<Navigate to="/courses" replace />} />
+          <Route path="/admin" element={<Guard role="ADMIN"><CourseList /></Guard>} />
+          <Route path="/admin/courses/:id" element={<Guard role="ADMIN"><CourseEditor /></Guard>} />
+          <Route path="/timetable" element={<Guard role="STUDENT"><Timetable /></Guard>} />
           <Route path="*" element={<Navigate to="/" />} />
           <Route path="/" element={<Guard><Landing /></Guard>} />
         </Routes>
