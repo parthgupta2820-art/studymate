@@ -36,6 +36,7 @@ export default function CoursePage() {
     setError("");
     try {
       await api(path, { method: "POST", body });
+      window.dispatchEvent(new Event("points-changed"));
       setProgress(await api(`/courses/${id}/progress`));
       setSuccess(message);
       setOpen(null);

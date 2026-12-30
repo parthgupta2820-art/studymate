@@ -78,3 +78,11 @@ test("an enrolled student completes a chapter only once", async () => {
   expect((await complete()).status).toBe(201);
   expect((await complete()).status).toBe(409);
 });
+
+test("a completed chapter is rewarded once", async () => {
+  const { body } = await request(app).post("/api/auth/login")
+    .send({ email: "s@example.com", password: "password123" });
+  const res = await request(app).get("/api/users/me/points")
+    .set("Authorization", `Bearer ${body.token}`);
+  expect(res.body.total).toBe(20);
+});

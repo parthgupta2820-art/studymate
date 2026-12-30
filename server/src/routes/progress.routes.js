@@ -20,4 +20,10 @@ router.post("/assignments/:id/submit", student, async (req, res) =>
 router.get("/courses/:id/progress", student, async (req, res) =>
   res.json(await progress.courseProgress(req.user.id, Number(req.params.id))));
 
+router.get("/users/me/points", student, async (req, res) =>
+  res.json(await progress.myPoints(req.user.id)));
+
+router.get("/users/me/badges", student, async (req, res) =>
+  res.json(await progress.myBadges(req.user.id)));
+
 export default router;

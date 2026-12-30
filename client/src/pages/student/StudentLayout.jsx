@@ -1,11 +1,13 @@
 import { NavLink } from "react-router";
 import { useAuth } from "../../context/AuthContext";
+import PointsCard from "../../components/PointsCard";
 
 // [path, label, icon]
 const links = [
   ["/courses", "Courses", "M12 6v13m0-13C10 5 6 4 3 6v13c3-2 7-1 9 0m0-13c2-1 6-2 9 0v13c-3-2-7-1-9 0"],
   ["/tasks", "My Tasks", "M9 12l2 2 4-4M5 4h14v16H5z"],
   ["/timetable", "Timetable", "M8 3v4m8-4v4M4 10h16M4 5h16v15H4z"],
+  ["/profile", "Profile", "M16 7a4 4 0 11-8 0 4 4 0 018 0zM5 21a7 7 0 0114 0"],
 ];
 
 export default function StudentLayout({ children }) {
@@ -36,7 +38,9 @@ export default function StudentLayout({ children }) {
           ))}
         </nav>
 
-        <div className="relative flex items-center gap-3 rounded-2xl border border-gold/35 bg-white/5 p-3 md:mt-auto">
+        <div className="relative md:mt-auto"><PointsCard /></div>
+
+        <div className="relative flex items-center gap-3 rounded-2xl border border-gold/35 bg-white/5 p-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy font-bold text-gold-light ring-2 ring-gold">{user.name[0].toUpperCase()}</span>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-white">{user.name}</p>

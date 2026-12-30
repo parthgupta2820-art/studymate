@@ -22,6 +22,7 @@ model User {
   progress    ChapterProgress[]
   submissions Submission[]
   tasks PersonalAssignment[]
+  points PointRecord[]
   createdAt    DateTime @default(now()) @map("created_at")
 
   @@map("users")
@@ -124,4 +125,17 @@ model PersonalAssignment {
   user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("personal_assignments")
+}
+
+model PointRecord {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  sourceType String   @map("source_type")
+  sourceId   Int      @map("source_id")
+  points     Int
+  createdAt  DateTime @default(now()) @map("created_at")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sourceType, sourceId])
+  @@map("point_records")
 }

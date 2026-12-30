@@ -10,6 +10,7 @@ import Courses from "./pages/student/Courses";
 import CoursePage from "./pages/student/CoursePage";
 import Timetable from "./pages/student/Timetable";
 import Tasks from "./pages/student/Tasks";
+import Profile from "./pages/student/Profile";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" />} />
           <Route path="/" element={<Guard><Landing /></Guard>} />
           <Route path="/tasks" element={<Guard role="STUDENT"><Tasks /></Guard>} />
+          <Route path="/profile" element={<Guard role="STUDENT"><Profile /></Guard>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
