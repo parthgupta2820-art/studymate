@@ -9,7 +9,7 @@ import CourseEditor from "./pages/admin/CourseEditor";
 import Courses from "./pages/student/Courses";
 import CoursePage from "./pages/student/CoursePage";
 import Timetable from "./pages/student/Timetable";
-
+import Tasks from "./pages/student/Tasks";
 
 export default function App() {
   return (
@@ -26,6 +26,7 @@ export default function App() {
           <Route path="/timetable" element={<Guard role="STUDENT"><Timetable /></Guard>} />
           <Route path="*" element={<Navigate to="/" />} />
           <Route path="/" element={<Guard><Landing /></Guard>} />
+          <Route path="/tasks" element={<Guard role="STUDENT"><Tasks /></Guard>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

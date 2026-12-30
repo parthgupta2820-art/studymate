@@ -24,7 +24,6 @@ export default function Timetable() {
   const [error, setError] = useState("");
   const now = new Date();
   const week = getWeek(now);
-  const [selected, setSelected] = useState(() => Math.max(0, week.findIndex((d) => d.isToday)));
 
   useEffect(() => {
     api("/timetable").then(setData).catch((e) => setError(e.message));
@@ -68,40 +67,32 @@ export default function Timetable() {
             {courses.length === 0 && "Enrol in a course to see its classes here."}
           </div>
 
-          <div className="grid grid-cols-6 gap-1.5 lg:hidden">
-            {week.map((d, i) => (
-              <button key={d.name} onClick={() => setSelected(i)} aria-pressed={selected === i}
-                className={`rounded-xl py-2 text-xs font-bold ${selected === i ? "bg-navy text-white" : "bg-white text-navy"}`}>
-                {d.name.slice(0, 3)}<span className="block font-normal">{d.date.getDate()}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="grid gap-3 lg:grid-cols-6">
-            {week.map((d, i) => {
+          <div className="space-y-5">
+            {week.map((d) => {
               const classes = data.classes.filter((c) => c.day === d.number).sort((a, b) => a.startTime.localeCompare(b.startTime));
               const due = data.deadlines.filter((x) => new Date(x.deadline).toDateString() === d.date.toDateString());
               return (
-                <section key={d.name} className={`${selected === i ? "" : "hidden"} overflow-hidden rounded-2xl border bg-white lg:block ${d.isToday ? "border-navy ring-2 ring-navy/20" : "border-gold/25"}`}>
-                  <div className={`p-3 ${d.isToday ? "bg-navy text-white" : "bg-cream text-navy"}`}>
-                    <h2 className="text-sm font-bold">{d.name}</h2>
-                    <p className="text-xs">{short(d.date)}{d.isToday && " · Today"}</p>
+                <section key={d.name} className={`flex flex-col overflow-hidden rounded-2xl border bg-white sm:flex-row ${d.isToday ? "border-gold ring-2 ring-gold/50" : "border-gold/25"}`}>
+                  <div className={`flex shrink-0 items-center gap-3 p-5 sm:w-40 sm:flex-col sm:justify-center sm:gap-0 ${d.isToday ? "bg-linear-to-br from-navy to-navy-deep text-white" : "bg-cream text-navy"}`}>
+                    <span className="text-4xl font-bold">{d.date.getDate()}</span>
+                    <h2 className="font-bold">{d.name}</h2>
+                    {d.isToday && <span className="rounded-full bg-gold px-3 py-0.5 text-xs font-bold text-navy-deep sm:mt-2">Today</span>}
                   </div>
-                  <div className="space-y-2 p-2">
-                    {due.map((x) => (
-                      <div key={`a${x.id}`} className="rounded-xl bg-navy p-2.5 text-xs text-white">
-                        <p className="font-bold text-gold-light">DEADLINE {clock(new Date(x.deadline))}</p>
-                        <p className="mt-1 font-semibold">{x.title}</p>
-                        <p className="text-cream/80">{x.course}</p>
-                      </div>
-                    ))}
+                  <div className="grid flex-1 content-center gap-3 p-4 md:grid-cols-2 xl:grid-cols-3">
                     {classes.map((c) => (
-                      <div key={c.id} className="rounded-xl border border-l-4 border-gold/25 p-2.5 text-xs" style={{ borderLeftColor: color(c.course), background: `${color(c.course)}12` }}>
-                        <p className="font-bold text-navy">{c.course}</p>
-                        <p className="mt-1">{c.startTime} to {c.endTime}</p>
+                      <div key={c.id} className="rounded-xl border-l-4 p-4" style={{ borderColor: color(c.course), background: `${color(c.course)}14` }}>
+                        <p className="text-lg font-bold text-navy">{c.startTime}<span className="ml-1 text-sm font-medium">to {c.endTime}</span></p>
+                        <p className="mt-1 text-sm font-semibold">{c.course}</p>
                       </div>
                     ))}
-                    {classes.length + due.length === 0 && <p className="rounded-xl border border-dashed border-gold/40 p-3 text-center text-xs">Free day</p>}
+                    {due.map((x) => (
+                      <div key={`a${x.id}`} className="rounded-xl bg-navy p-4 text-white">
+                        <p className="text-xs font-bold text-gold-light">DEADLINE · {clock(new Date(x.deadline))}</p>
+                        <p className="mt-1 text-sm font-semibold">{x.title}</p>
+                        <p className="text-xs text-cream/80">{x.course}</p>
+                      </div>
+                    ))}
+                    {classes.length + due.length === 0 && <p className="text-sm italic opacity-70">No classes. A good day to catch up.</p>}
                   </div>
                 </section>
               );

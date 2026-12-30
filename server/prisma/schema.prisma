@@ -19,6 +19,9 @@ model User {
   role         Role     @default(STUDENT)
   courses Course[]
   enrollments Enrollment[]
+  progress    ChapterProgress[]
+  submissions Submission[]
+  tasks PersonalAssignment[]
   createdAt    DateTime @default(now()) @map("created_at")
 
   @@map("users")
@@ -50,6 +53,7 @@ model Chapter {
   position Int
   courseId Int    @map("course_id")
   course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress ChapterProgress[]
 
   @@map("chapters")
 }
@@ -60,6 +64,7 @@ model Assignment {
   deadline DateTime
   courseId Int      @map("course_id")
   course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  submissions Submission[]
 
   @@map("assignments")
 }
@@ -84,4 +89,39 @@ model Enrollment {
 
   @@id([userId, courseId])
   @@map("enrollments")
+}
+
+model ChapterProgress {
+  userId      Int      @map("user_id")
+  chapterId   Int      @map("chapter_id")
+  completedAt DateTime @default(now()) @map("completed_at")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapter     Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@id([userId, chapterId])
+  @@map("chapter_progress")
+}
+
+model Submission {
+  userId       Int        @map("user_id")
+  assignmentId Int        @map("assignment_id")
+  content      String
+  isLate       Boolean    @map("is_late")
+  submittedAt  DateTime   @default(now()) @map("submitted_at")
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  @@id([userId, assignmentId])
+  @@map("submissions")
+}
+
+model PersonalAssignment {
+  id       Int      @id @default(autoincrement())
+  userId   Int      @map("user_id")
+  title    String
+  deadline DateTime
+  isDone   Boolean  @default(false) @map("is_done")
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("personal_assignments")
 }

@@ -67,3 +67,14 @@ test("a student can enrol only once", async () => {
   const list = await request(app).get("/api/courses").set("Authorization", auth);
   expect(list.body[0].enrolled).toBe(true);
 });
+
+test("an enrolled student completes a chapter only once", async () => {
+  const { body } = await request(app).post("/api/auth/login")
+    .send({ email: "s@example.com", password: "password123" });
+  const chapter = await prisma.chapter.findFirst();
+  const complete = () => request(app).post(`/api/chapters/${chapter.id}/complete`)
+    .set("Authorization", `Bearer ${body.token}`);
+
+  expect((await complete()).status).toBe(201);
+  expect((await complete()).status).toBe(409);
+});
